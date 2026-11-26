@@ -1,8 +1,17 @@
 import axios from "axios";
 
-export type Status = 'AVAILABLE' | 'UNAVAILABLE';
+export type Status = 'ACTIVE' | 'RETURNED';
 
-export interface Materials {
+export interface Material {
+    id: number;
+    title: string;
+    author: string;
+    category: string;
+    availableCopies: number;
+    description: string;
+}
+
+export interface Loan{
     id: number;
     resourceId: number;
     resourceName: string;
