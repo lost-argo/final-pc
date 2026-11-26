@@ -1,5 +1,9 @@
 import { BrowserRouter, Navigate, Outlet, Route, Routes, useNavigate } from 'react-router-dom';
 import './App.css'
+import LogInPage from './pages/LogInPage';
+import RegisterPage from './pages/RegisterPage';
+import MaterialPage from './pages/MaterialPage';
+import MaterialDetailsPage from './pages/MaterialDetailsPage';
 
 function ProtectedLayout() {
   const navigate = useNavigate();
@@ -27,12 +31,12 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Navigate to="/games" replace />} />
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/register" element={<RegisterPage />} />
+        <Route path="/" element={<Navigate to="/materials" replace />} />
+        <Route path="/login" element={<LogInPage/>} />
+        <Route path="/register" element={<RegisterPage/>} />
         <Route element={<ProtectedLayout />}>
-          <Route path="/games" element={<GamesPage />} />
-          <Route path="/games/:id" element={<GameDetailPage />} />
+          <Route path="/materials" element={<MaterialPage/>} />
+          <Route path="/materials/:id" element={<MaterialDetailsPage/>} />
         </Route>
       </Routes>
     </BrowserRouter>
