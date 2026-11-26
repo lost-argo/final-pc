@@ -12,7 +12,7 @@ export default function MaterialPage{
     const [error, setError] = useState('');
 
     useEffect(() => {
-        api.get<Page<Material>>('/api/materials', {params: {page, size: SIZE}})
+        api.get<Page<Material>>('/materials', {params: {page, size: SIZE}})
         .then(r => {
             setData(r.data);
             setError('');
